@@ -86,12 +86,12 @@ const release = await fetchLatestRelease();
         </li>
 
         <li class="step">
-          <p class="step-do">Click <strong>{S.mac.done}</strong>.</p>
+          <p class="step-do">Click the grey <strong>{S.mac.done}</strong> button.</p>
           <p class="step-warn">
-            <strong>Do not click {S.mac.moveToTrash}.</strong> It throws away the copy of Fleuron you just installed. If you clicked it by mistake, start again at step 1.
+            <strong>Do not click the blue {S.mac.moveToTrash} button.</strong> It is the highlighted button, and it deletes the copy of Fleuron you just installed. If you clicked it by mistake, start again at step 1.
           </p>
           <p class="step-note">
-            On macOS 14 Sonoma or earlier the warning may say “{S.mac.olderDeveloper}” or “Apple cannot check … for malicious software”, and the safe button may be called <strong>Cancel</strong> or <strong>OK</strong>. Click that one, never {S.mac.moveToTrash}.
+            Pressing Return picks the blue button too, so click {S.mac.done} with the mouse or trackpad. On macOS 14 Sonoma or earlier the warning may say “{S.mac.olderDeveloper}” or “Apple cannot check … for malicious software”, and the grey button may be called <strong>Cancel</strong>; always choose the grey one, never the blue one.
           </p>
           <p class="step-see">
             <span class="see">You'll see:</span> The warning closes and nothing else happens yet. That's normal.
@@ -144,7 +144,7 @@ const release = await fetchLatestRelease();
       <h3 id="mac-help">If something looks different</h3>
       <h4 id="mac-no-open-anyway">There is no {S.mac.openAnyway} button</h4>
       <p>
-        It only appears for about an hour after you try to open Fleuron, and only for the last app macOS blocked. Double-click Fleuron in Applications again, click <strong>{S.mac.done}</strong>, then go straight back to <strong>{S.mac.settingsApp} → {S.mac.privacyPane}</strong>.
+        It only appears for about an hour after you try to open Fleuron, and only for the last app macOS blocked. Double-click Fleuron in Applications again, click the grey <strong>{S.mac.done}</strong> (not the blue {S.mac.moveToTrash}), then go straight back to <strong>{S.mac.settingsApp} → {S.mac.privacyPane}</strong>.
       </p>
       <h4>I clicked {S.mac.moveToTrash}</h4>
       <p>Start again at step 1 and download a fresh copy.</p>

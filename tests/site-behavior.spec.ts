@@ -189,3 +189,29 @@ test('download page sends every reader to the matching illustrated steps', async
     await expect(page.getByText(label, { exact: false }).first()).toBeVisible();
   }
 });
+
+test('shows the verified Sequoia alert with the destructive button prominent', async ({ page }) => {
+  await page.goto('/install/');
+  // The default test user agent is Windows, which hides the Mac panel; show it
+  // so the figure can be measured.
+  await page.evaluate(() => document.documentElement.setAttribute('data-os', 'mac'));
+  const alert = page.locator('figure.dialog-figure').filter({ hasText: osStrings.mac.notOpenedTitle });
+
+  // The real alert makes Move to Trash the blue default button and Done the grey one.
+  await expect(alert.locator('.mac-btn-default')).toHaveText(osStrings.mac.moveToTrash);
+  await expect(alert.locator('.mac-btn-secondary')).toHaveText(osStrings.mac.done);
+  await expect(alert.locator('.anno-avoid')).toHaveText(osStrings.mac.moveToTrash);
+  await expect(alert.locator('.anno-target')).toHaveText(osStrings.mac.done);
+
+  const [blue, grey] = await Promise.all([
+    alert.locator('.mac-btn-default').boundingBox(),
+    alert.locator('.mac-btn-secondary').boundingBox(),
+  ]);
+  expect(blue && grey && blue.y < grey.y, 'Move to Trash is stacked above Done').toBe(true);
+  await expect(alert).toContainText('This deletes the app');
+  await expect(alert.locator('figcaption')).toContainText('Verified on the maintainer');
+
+  // The surrounding copy names both the label and the appearance.
+  await expect(page.locator('.step-warn').first()).toContainText('Do not click the blue Move to Trash button');
+  await expect(page.locator('.step-do').filter({ hasText: 'Done' }).first()).toContainText('grey');
+});

@@ -3,35 +3,40 @@ import DialogFigure from './DialogFigure.astro';
 import { osStrings } from '../../content/install-guide';
 
 const label =
-  'Illustration of the macOS warning titled \u201cFleuron\u201d Not Opened. It says Apple could not verify Fleuron is free of malware. It has two buttons: Done, which you click, and Move to Trash, which you must not click.';
+  'Illustration of the macOS alert titled \u201cFleuron\u201d Not Opened, showing the Fleuron icon with a yellow warning badge. The text says Apple could not verify Fleuron is free of malware. Two full-width buttons are stacked: a blue, highlighted Move to Trash button, which deletes the app, and a grey Done button below it, which you click.';
 const caption =
-  'Shows macOS 15 Sequoia and later. On older versions the wording, button order and colours differ. Whatever it says, never click Move to Trash.';
+  'Verified on the maintainer\u2019s own Mac running macOS 15 Sequoia: this is the wording and button order the alert uses. Move to Trash is the blue, highlighted button and it deletes the app; click the grey Done instead.';
 ---
 
 <DialogFigure label={label} caption={caption}>
   <div class="mac-alert">
-    <img src="/icon-192.png" alt="" width="56" height="56" class="mac-alert-icon" />
+    <span class="mac-alert-help" aria-hidden="true">?</span>
+    <span class="mac-alert-icon-wrap">
+      <img src="/icon-192.png" alt="" width="56" height="56" class="mac-alert-icon" />
+      <span class="mac-alert-badge" aria-hidden="true"><span>!</span></span>
+    </span>
     <p class="mac-alert-title">{osStrings.mac.notOpenedTitle}</p>
     <p class="mac-alert-body">{osStrings.mac.notOpenedBody}</p>
     <div class="mac-btn-stack">
-      <span class="anno-pill">Click this</span>
-      <span class="mac-btn mac-btn-default anno-target">{osStrings.mac.done}</span>
-      <span class="mac-btn mac-btn-secondary anno-avoid">{osStrings.mac.moveToTrash}</span>
-      <span class="anno-pill">Not this</span>
+      <span class="anno-pill">This deletes the app</span>
+      <span class="mac-btn mac-btn-default anno-avoid">{osStrings.mac.moveToTrash}</span>
+      <span class="mac-btn mac-btn-secondary anno-target">{osStrings.mac.done}</span>
+      <span class="anno-pill">Click this grey button</span>
     </div>
   </div>
 </DialogFigure>
 
 <style>
   .mac-alert {
-    width: 260px;
+    position: relative;
+    width: 280px;
     max-width: 100%;
     min-width: 0;
     background: #ECECEC;
     border: 1px solid rgba(0, 0, 0, 0.12);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    padding: 20px 16px 16px;
+    padding: 22px 16px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -39,10 +44,57 @@ const caption =
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
 
+  .mac-alert-help {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #B9B9BE;
+    border-radius: 50%;
+    background: #F7F7F7;
+    color: #4A4A4E;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  .mac-alert-icon-wrap {
+    position: relative;
+    display: block;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+  }
+
   .mac-alert-icon {
     display: block;
+    width: 56px;
+    height: 56px;
     border-radius: 12px;
-    margin-bottom: 12px;
+  }
+
+  .mac-alert-badge {
+    position: absolute;
+    right: -9px;
+    bottom: -7px;
+    width: 24px;
+    height: 22px;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: #FFD60A;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 2px;
+    box-sizing: border-box;
+  }
+
+  .mac-alert-badge span {
+    color: #1D1D1F;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
   }
 
   .mac-alert-title {
@@ -58,7 +110,7 @@ const caption =
     font-weight: 400;
     line-height: 1.35;
     color: #3A3A3C;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .mac-btn-stack {
@@ -83,15 +135,18 @@ const caption =
     user-select: none;
   }
 
+  /* The destructive option is the default button on the real alert. */
   .mac-btn-default {
     background: #0058D0;
     color: #FFFFFF;
     font-weight: 600;
   }
 
+  /* Grey, secondary, and the one to press. */
   .mac-btn-secondary {
-    background: #FFFFFF;
+    background: #E3E3E6;
     color: #1D1D1F;
     border: 1px solid #C8C8CC;
+    font-weight: 600;
   }
 </style>
