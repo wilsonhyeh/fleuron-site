@@ -1,0 +1,97 @@
+---
+import DialogFigure from './DialogFigure.astro';
+import { osStrings } from '../../content/install-guide';
+
+const label =
+  'Illustration of the macOS warning titled \u201cFleuron\u201d Not Opened. It says Apple could not verify Fleuron is free of malware. It has two buttons: Done, which you click, and Move to Trash, which you must not click.';
+const caption =
+  'Shows macOS 15 Sequoia and later. On older versions the wording, button order and colours differ. Whatever it says, never click Move to Trash.';
+---
+
+<DialogFigure label={label} caption={caption}>
+  <div class="mac-alert">
+    <img src="/icon-192.png" alt="" width="56" height="56" class="mac-alert-icon" />
+    <p class="mac-alert-title">{osStrings.mac.notOpenedTitle}</p>
+    <p class="mac-alert-body">{osStrings.mac.notOpenedBody}</p>
+    <div class="mac-btn-stack">
+      <span class="anno-pill">Click this</span>
+      <span class="mac-btn mac-btn-default anno-target">{osStrings.mac.done}</span>
+      <span class="mac-btn mac-btn-secondary anno-avoid">{osStrings.mac.moveToTrash}</span>
+      <span class="anno-pill">Not this</span>
+    </div>
+  </div>
+</DialogFigure>
+
+<style>
+  .mac-alert {
+    width: 260px;
+    max-width: 100%;
+    min-width: 0;
+    background: #ECECEC;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    padding: 20px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  .mac-alert-icon {
+    display: block;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .mac-alert-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1D1D1F;
+    margin-bottom: 6px;
+  }
+
+  .mac-alert-body {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #3A3A3C;
+    margin-bottom: 16px;
+  }
+
+  .mac-btn-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mac-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 30px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    user-select: none;
+  }
+
+  .mac-btn-default {
+    background: #0058D0;
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .mac-btn-secondary {
+    background: #FFFFFF;
+    color: #1D1D1F;
+    border: 1px solid #C8C8CC;
+  }
+</style>

@@ -1,0 +1,158 @@
+---
+import DialogFigure from './DialogFigure.astro';
+import { osStrings } from '../../content/install-guide';
+
+interface Props {
+  expanded?: boolean;
+  fileName: string;
+}
+
+const { expanded = false, fileName } = Astro.props;
+
+const label = expanded
+  ? `Illustration of the same SmartScreen window after clicking More info. It lists App: ${fileName} and Publisher: Unknown publisher, with two buttons, Run anyway and Don't run. Click Run anyway.`
+  : "Illustration of the blue Microsoft Defender SmartScreen window titled Windows protected your PC. Below the message is an underlined More info link: click More info. Do not click Don't run.";
+const caption = 'Appearance varies by Windows version.';
+---
+
+<DialogFigure label={label} caption={caption}>
+  <div class="ss-panel">
+    <p class="ss-title">{osStrings.windows.title}</p>
+    <p class="ss-body">{osStrings.windows.body}</p>
+
+    {
+      expanded ? (
+        <>
+          <div class="ss-meta">
+            <span class="ss-meta-label">{osStrings.windows.appLabel}</span>
+            <span class="ss-meta-value ss-filename">{fileName}</span>
+            <span class="ss-meta-label">{osStrings.windows.publisherLabel}</span>
+            <span class="ss-meta-value">{osStrings.windows.unknownPublisher}</span>
+          </div>
+          <div class="ss-actions">
+            <div class="ss-btn-stack">
+              <span class="anno-pill">Click Run anyway</span>
+              <span class="ss-btn anno-target">{osStrings.windows.runAnyway}</span>
+            </div>
+            <span class="ss-btn">{osStrings.windows.dontRun}</span>
+          </div>
+        </>
+      ) : (
+        <>
+          <div class="ss-more-wrap">
+            <span class="ss-link anno-target">{osStrings.windows.moreInfo}</span>
+            <span class="anno-pill">Click More info</span>
+          </div>
+          <div class="ss-actions">
+            <div class="ss-btn-stack">
+              <span class="ss-btn anno-avoid">{osStrings.windows.dontRun}</span>
+              <span class="anno-pill">Not this</span>
+            </div>
+          </div>
+        </>
+      )
+    }
+  </div>
+</DialogFigure>
+
+<style>
+  .ss-panel {
+    background: #0067C0;
+    color: #FFFFFF;
+    width: 100%;
+    max-width: 520px;
+    min-width: 0;
+    padding: 24px;
+    text-align: left;
+    border-radius: 0;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, Arial, sans-serif;
+  }
+
+  .ss-title {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+  }
+
+  .ss-body {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #FFFFFF;
+    margin-bottom: 14px;
+  }
+
+  .ss-more-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .ss-link {
+    display: inline-block;
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .ss-meta {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 4px 8px;
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 24px;
+  }
+
+  .ss-meta-label {
+    font-weight: 400;
+    color: #FFFFFF;
+  }
+
+  .ss-meta-value {
+    font-weight: 400;
+    color: #FFFFFF;
+    min-width: 0;
+  }
+
+  .ss-filename {
+    overflow-wrap: anywhere;
+  }
+
+  .ss-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .ss-btn-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ss-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFFFFF;
+    background: transparent;
+    color: #FFFFFF;
+    padding: 6px 18px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+    user-select: none;
+  }
+</style>

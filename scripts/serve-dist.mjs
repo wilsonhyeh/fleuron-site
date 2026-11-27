@@ -56,6 +56,6 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Static server running at http://127.0.0.1:${PORT}`);
+server.listen(PORT, process.env.HOST || '127.0.0.1', () => {
+  console.log(`Static server running at http://${process.env.HOST || '127.0.0.1'}:${PORT}`);
 });

@@ -59,6 +59,8 @@ const release = await fetchLatestRelease();
           </Button>
         </div>
 
+        <p class="hero-next">After downloading, follow the <a href="/install/">install steps with pictures</a>. Your computer will show one expected warning.</p>
+
         <div class="hero-meta">
           <span class="mono-meta">Version {release.version} ({release.publishedAt})</span>
           <span class="meta-sep">·</span>
@@ -296,6 +298,16 @@ const release = await fetchLatestRelease();
     flex-wrap: wrap;
     gap: 1rem;
     align-items: center;
+  }
+
+  .hero-next {
+    font-size: 1rem;
+    margin: 0.75rem 0 0;
+  }
+
+  .hero-next a {
+    color: var(--ink);
+    text-decoration: underline;
   }
 
   .btn-meta {

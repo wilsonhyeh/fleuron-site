@@ -1,0 +1,26 @@
+---
+// Progressive enhancement only: sets html[data-js] and html[data-os] before the
+// panels parse, so there is no layout shift. Without JS nothing is hidden.
+---
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    d.setAttribute('data-js', '');
+    var os = null;
+    var h = location.hash;
+    if (/^#mac/.test(h)) os = 'mac';
+    else if (/^#windows/.test(h)) os = 'windows';
+    if (!os) {
+      try {
+        var s = localStorage.getItem('fleuron-os');
+        if (s === 'mac' || s === 'windows') os = s;
+      } catch (e) {}
+    }
+    if (!os) {
+      var ua = navigator.userAgent || '';
+      if (/Windows/i.test(ua)) os = 'windows';
+      else if (/Macintosh|Mac OS X|iPhone|iPad|iPod/i.test(ua)) os = 'mac';
+    }
+    if (os) d.setAttribute('data-os', os);
+  })();
+</script>

@@ -4,6 +4,8 @@ import Button from '../components/Button.astro';
 import Frame from '../components/Frame.astro';
 import Rule from '../components/Rule.astro';
 import Callout from '../components/Callout.astro';
+import OsDetect from '../components/install/OsDetect.astro';
+import { osStrings as S } from '../content/install-guide';
 import { fetchLatestRelease } from '../lib/release';
 import { siteFacts } from '../content/site-facts';
 
@@ -17,6 +19,7 @@ const release = await fetchLatestRelease();
   releaseDate={release.publishedAt}
 >
   <div class="download-page">
+    <OsDetect />
     <header class="page-header">
       <h1 class="page-title">Download Fleuron</h1>
       <p class="page-lead">
@@ -38,10 +41,11 @@ const release = await fetchLatestRelease();
     <section class="downloads-section">
       <div class="downloads-grid">
         <!-- macOS Card -->
-        <Frame class="platform-card" thick>
+        <Frame class="platform-card card-mac" thick>
           <div class="card-header">
             <h2 class="platform-name">macOS</h2>
             <span class="platform-arch">Universal (Apple Silicon & Intel)</span>
+            <span class="suggested">Suggested for this computer</span>
           </div>
 
           <div class="file-details">
@@ -67,14 +71,22 @@ const release = await fetchLatestRelease();
             >
               Download for macOS
             </Button>
+            <p class="next-label">After it downloads:</p>
+            <ol class="next-steps">
+              <li>Double-click the file and drag <strong>Fleuron</strong> into <strong>Applications</strong>.</li>
+              <li>Open Fleuron. macOS warns you once: click <strong>{S.mac.done}</strong>, never <strong>{S.mac.moveToTrash}</strong>.</li>
+              <li>Go to <strong>{S.mac.settingsApp} → {S.mac.privacyPane}</strong> and click <strong>{S.mac.openAnyway}</strong>.</li>
+            </ol>
+            <a href="/install/#mac" class="steps-link" aria-label="Mac install steps with pictures">Step-by-step with pictures →</a>
           </div>
         </Frame>
 
         <!-- Windows Card -->
-        <Frame class="platform-card" thick>
+        <Frame class="platform-card card-win" thick>
           <div class="card-header">
             <h2 class="platform-name">Windows</h2>
             <span class="platform-arch">64-bit (x64)</span>
+            <span class="suggested">Suggested for this computer</span>
           </div>
 
           <div class="file-details">
@@ -100,11 +112,19 @@ const release = await fetchLatestRelease();
             >
               Download for Windows
             </Button>
+            <p class="next-label">After it downloads:</p>
+            <ol class="next-steps">
+              <li>Double-click the file.</li>
+              <li>On <strong>{S.windows.title}</strong>, click <strong>{S.windows.moreInfo}</strong>, then <strong>{S.windows.runAnyway}</strong>.</li>
+              <li>Follow the setup window. No administrator password is needed.</li>
+            </ol>
+            <a href="/install/#windows" class="steps-link" aria-label="Windows install steps with pictures">Step-by-step with pictures →</a>
           </div>
         </Frame>
       </div>
     </section>
 
+    <p class="section-text">IT department, or can't use an admin account? Install with <a href="/install/#mac-terminal">Terminal on a Mac</a> or <a href="/install/#windows-terminal">PowerShell on Windows</a>.</p>
     <p class="section-text">{siteFacts.platforms} <a href={siteFacts.sources.platforms}>Full support policy</a>.</p>
     <!-- Unsigned Build Notice -->
     <Callout title="Unsigned build notice">
@@ -112,7 +132,7 @@ const release = await fetchLatestRelease();
         {siteFacts.signing}
       </p>
       <p>
-        Before launching, review the <a href="/install/">Step-by-step Installation Guide</a> to confirm the exact expected warning and know when to stop if an unexpected alert appears.
+        Your computer will show a warning the first time you open Fleuron. The <a href="/install/">install guide</a> shows exactly what to click, and when to stop.
       </p>
     </Callout>
 
@@ -207,6 +227,31 @@ const release = await fetchLatestRelease();
   .card-header {
     border-bottom: 2px solid var(--rule);
     padding-bottom: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .suggested {
+    display: none;
+    background: var(--gold-fill);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.45rem;
+    margin-top: 0.25rem;
+  }
+
+  /* Global: the card root belongs to the Frame component, so it carries that
+     component's scope attribute rather than this page's. */
+  :global(html[data-os='mac'] .card-mac .suggested),
+  :global(html[data-os='windows'] .card-win .suggested) {
+    display: inline-block;
+  }
+
+  :global(html[data-os='windows'] .card-win) {
+    order: -1;
   }
 
   .platform-name {
@@ -254,6 +299,34 @@ const release = await fetchLatestRelease();
 
   .platform-download-btn {
     width: 100%;
+  }
+
+  .next-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin: 1rem 0 0.4rem;
+  }
+
+  .next-steps {
+    padding-left: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .next-steps li {
+    margin-bottom: 0.3rem;
+  }
+
+  .steps-link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--ink);
+    text-decoration: underline;
   }
 
   .section-title {

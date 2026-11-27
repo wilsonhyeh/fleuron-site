@@ -1,0 +1,222 @@
+---
+import DialogFigure from './DialogFigure.astro';
+import { osStrings } from '../../content/install-guide';
+
+const label =
+  'Illustration of System Settings, Privacy & Security, scrolled down to the Security section. A line reads \u201cFleuron\u201d was blocked to protect your Mac, with an Open Anyway button beside it. Click Open Anyway.';
+const caption =
+  'Other settings on this page are left out of the picture; leave them as they are. Appearance varies by macOS version.';
+---
+
+<DialogFigure label={label} caption={caption}>
+  <div class="mac-settings">
+    <div class="mac-titlebar">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="light light-close"></span>
+        <span class="light light-min"></span>
+        <span class="light light-max"></span>
+      </div>
+      <span class="mac-title">{osStrings.mac.settingsApp}</span>
+      <span class="mac-titlebar-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="settings-body">
+      <div class="settings-sidebar">
+        <span class="sidebar-bar sidebar-bar-long" aria-hidden="true"></span>
+        <span class="sidebar-item-selected">{osStrings.mac.privacyPane}</span>
+        <span class="sidebar-bar sidebar-bar-short" aria-hidden="true"></span>
+      </div>
+      <div class="settings-main">
+        <p class="settings-pane-title">{osStrings.mac.privacyPane}</p>
+        <p class="settings-section-heading">{osStrings.mac.securitySection}</p>
+        <div class="settings-group">
+          <div class="settings-row">
+            <span class="settings-blocked">{osStrings.mac.blockedLine}</span>
+            <span class="mac-btn mac-btn-secondary anno-target">{osStrings.mac.openAnyway}</span>
+          </div>
+        </div>
+        <span class="anno-pill settings-pill">Click Open Anyway</span>
+      </div>
+    </div>
+  </div>
+</DialogFigure>
+
+<style>
+  .mac-settings {
+    width: 100%;
+    max-width: 560px;
+    min-width: 0;
+    border: 1px solid #C8C8CC;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  .mac-titlebar {
+    display: grid;
+    grid-template-columns: minmax(52px, 1fr) auto minmax(52px, 1fr);
+    align-items: center;
+    padding: 8px 12px;
+    background: #E9E9E9;
+    border-bottom: 1px solid #D0D0D4;
+  }
+
+  .traffic-lights {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .light-close {
+    background: #FF5F57;
+  }
+
+  .light-min {
+    background: #FEBC2E;
+  }
+
+  .light-max {
+    background: #28C840;
+  }
+
+  .mac-title {
+    color: #3A3A3C;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .settings-body {
+    display: flex;
+    min-width: 0;
+  }
+
+  .settings-sidebar {
+    width: 160px;
+    flex-shrink: 0;
+    background: #E6E6E6;
+    border-right: 1px solid #D4D4D8;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sidebar-bar {
+    display: block;
+    height: 14px;
+    border-radius: 4px;
+    background: #CBCBD0;
+    margin: 5px 8px;
+  }
+
+  .sidebar-bar-long {
+    width: 78%;
+  }
+
+  .sidebar-bar-short {
+    width: 62%;
+  }
+
+  .sidebar-item-selected {
+    display: block;
+    background: #0058D0;
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .settings-main {
+    flex: 1;
+    min-width: 0;
+    background: #F2F2F2;
+    padding: 16px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .settings-pane-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1D1D1F;
+  }
+
+  .settings-section-heading {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1D1D1F;
+    margin-top: 12px;
+    margin-bottom: 8px;
+  }
+
+  .settings-group {
+    background: #FFFFFF;
+    border: 1px solid #DADADA;
+    border-radius: 8px;
+    padding: 12px;
+    min-width: 0;
+  }
+
+  .settings-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 12px;
+    min-width: 0;
+  }
+
+  .settings-blocked {
+    font-size: 13px;
+    line-height: 1.35;
+    color: #1D1D1F;
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+
+  .mac-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .mac-btn-secondary {
+    background: #FFFFFF;
+    color: #1D1D1F;
+    border: 1px solid #C8C8CC;
+  }
+
+  .settings-pill {
+    margin-top: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .settings-sidebar {
+      display: none;
+    }
+  }
+</style>

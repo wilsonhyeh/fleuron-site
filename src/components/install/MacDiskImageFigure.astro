@@ -1,0 +1,161 @@
+---
+import DialogFigure from './DialogFigure.astro';
+
+const label =
+  'Illustration of the Fleuron disk image window: the Fleuron icon on the left, an arrow, and the Applications folder on the right. Drag the Fleuron icon onto the Applications folder.';
+const caption =
+  'Drag the Fleuron icon onto the Applications folder. Appearance varies by macOS version.';
+---
+
+<DialogFigure label={label} caption={caption}>
+  <div class="mac-window">
+    <div class="mac-titlebar">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="light light-close"></span>
+        <span class="light light-min"></span>
+        <span class="light light-max"></span>
+      </div>
+      <span class="mac-title">Fleuron</span>
+      <span class="mac-titlebar-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="dmg-body">
+      <div class="dmg-item">
+        <img src="/icon-192.png" alt="" width="64" height="64" class="dmg-icon" />
+        <span class="dmg-label">Fleuron</span>
+      </div>
+      <div class="dmg-arrow-col">
+        <svg
+          width="40"
+          height="24"
+          viewBox="0 0 40 24"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M3 12H35M35 12L26 4M35 12L26 20"
+            stroke="var(--ink)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="anno-pill">Drag</span>
+      </div>
+      <div class="dmg-item">
+        <svg
+          width="64"
+          height="64"
+          viewBox="0 0 64 64"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M8 14C8 11.7909 9.79086 10 12 10H24.3431C25.404 10 26.4214 10.4214 27.1716 11.1716L30 14H52C54.2091 14 56 15.7909 56 18V22H8V14Z"
+            fill="#3D8FE0"
+          />
+          <rect x="6" y="18" width="52" height="36" rx="5" fill="#5AA9F0" />
+        </svg>
+        <span class="dmg-label">Applications</span>
+      </div>
+    </div>
+  </div>
+</DialogFigure>
+
+<style>
+  .mac-window {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid #C8C8CC;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  .mac-titlebar {
+    display: grid;
+    grid-template-columns: minmax(52px, 1fr) auto minmax(52px, 1fr);
+    align-items: center;
+    padding: 8px 12px;
+    background: #E9E9E9;
+    border-bottom: 1px solid #D0D0D4;
+  }
+
+  .traffic-lights {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .light-close {
+    background: #FF5F57;
+  }
+
+  .light-min {
+    background: #FEBC2E;
+  }
+
+  .light-max {
+    background: #28C840;
+  }
+
+  .mac-title {
+    color: #3A3A3C;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .dmg-body {
+    background: #FFFFFF;
+    padding: 24px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 20px;
+    min-width: 0;
+  }
+
+  .dmg-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .dmg-icon {
+    display: block;
+    border-radius: 14px;
+  }
+
+  .dmg-label {
+    color: #1D1D1F;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .dmg-arrow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+</style>

@@ -1,46 +1,349 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
 import Rule from '../components/Rule.astro';
+import OsDetect from '../components/install/OsDetect.astro';
+import OsChooser from '../components/install/OsChooser.astro';
+import CommandBlock from '../components/install/CommandBlock.astro';
+import MacDiskImageFigure from '../components/install/MacDiskImageFigure.astro';
+import MacNotOpenedFigure from '../components/install/MacNotOpenedFigure.astro';
+import MacOpenAnywayFigure from '../components/install/MacOpenAnywayFigure.astro';
+import MacConfirmFigure from '../components/install/MacConfirmFigure.astro';
+import WinSmartScreenFigure from '../components/install/WinSmartScreenFigure.astro';
 import { fetchInstallingDoc } from '../lib/install-doc';
 import { fetchLatestRelease } from '../lib/release';
+import { assertInstallDocInSync } from '../lib/install-drift';
+import {
+  osStrings as S,
+  macCommands,
+  windowsCommands,
+  macDoneLine,
+  windowsDoneLine,
+  docLinks,
+} from '../content/install-guide';
+import { siteFacts } from '../content/site-facts';
 
 const doc = await fetchInstallingDoc();
+assertInstallDocInSync(doc.rawMarkdown, doc.sha);
 const release = await fetchLatestRelease();
 ---
 
-<Layout
-  title="Installing Fleuron"
-  description="Step-by-step installation instructions for Fleuron on macOS and Windows, including expected publisher warnings and verification."
-  releaseVersion={release.version}
-  releaseDate={release.publishedAt}
->
+<Layout title="Install Fleuron" releaseVersion={release.version} releaseDate={release.publishedAt}>
   <article class="install-article">
-    <div class="mirror-meta-top">
-      <span>Official Install Guide</span>
-      <span class="meta-sep">/</span>
-      <a href={doc.sourceUrl} target="_blank" rel="noopener noreferrer" class="source-link">
-        Mirrored from docs/INSTALLING.md (source file SHA {doc.shortSha})
-      </a>
-    </div>
+    <OsDetect />
 
-    <div class="install-content" set:html={doc.html} />
+    <h1>Install Fleuron</h1>
+    <p class="lead">
+      About five minutes. Your computer will show one warning on the way. That's expected, and the steps below show exactly what to click.
+    </p>
+
+    <aside class="before">
+      <p><strong>Before you start</strong></p>
+      <ul>
+        <li>On a computer managed by your university or employer, read <a href="#stop">When to stop</a> first.</li>
+        <li>Download only from this site or <a href={docLinks.releases}>Fleuron's GitHub releases page</a>.</li>
+        <li>Reading on your phone? Keep this page open beside your computer.</li>
+      </ul>
+    </aside>
+
+    <OsChooser />
+
+    <section id="mac" class="os-panel os-panel-mac" aria-labelledby="mac-title">
+      <h2 id="mac-title">Install on a Mac</h2>
+      <p class="platform-note">{siteFacts.mac}.</p>
+
+      <ol class="steps">
+        <li class="step">
+          <p class="step-do">Click <strong>Download for macOS</strong>.</p>
+          <Button href={release.mac.url} variant="primary">Download for macOS</Button>
+          <p class="step-see">
+            <span class="see">You'll see:</span> Your browser saves <code>{release.mac.name}</code> ({release.mac.formattedSize}) to your <strong>Downloads</strong> folder.
+          </p>
+        </li>
+
+        <li class="step">
+          <p class="step-do">Open your <strong>Downloads</strong> folder and double-click <strong>{release.mac.name}</strong>.</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> A window with the Fleuron icon and an Applications folder.
+          </p>
+          <MacDiskImageFigure />
+        </li>
+
+        <li class="step">
+          <p class="step-do">Drag the <strong>Fleuron</strong> icon onto the <strong>Applications</strong> folder.</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> A short copying bar. Fleuron is now in Applications.
+          </p>
+        </li>
+
+        <li class="step">
+          <p class="step-do">Open <strong>Finder</strong>, click <strong>Applications</strong> in the sidebar, then double-click <strong>Fleuron</strong>.</p>
+          <p class="step-note">Open it from Applications, not from the disk image window.</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> A warning titled {S.mac.notOpenedTitle}. This is expected.
+          </p>
+          <MacNotOpenedFigure />
+        </li>
+
+        <li class="step">
+          <p class="step-do">Click <strong>{S.mac.done}</strong>.</p>
+          <p class="step-warn">
+            <strong>Do not click {S.mac.moveToTrash}.</strong> It throws away the copy of Fleuron you just installed. If you clicked it by mistake, start again at step 1.
+          </p>
+          <p class="step-note">
+            On macOS 14 Sonoma or earlier the warning may say “{S.mac.olderDeveloper}” or “Apple cannot check … for malicious software”, and the safe button may be called <strong>Cancel</strong> or <strong>OK</strong>. Click that one, never {S.mac.moveToTrash}.
+          </p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> The warning closes and nothing else happens yet. That's normal.
+          </p>
+        </li>
+
+        <li class="step">
+          <p class="step-do">Open the <strong>Apple menu</strong> (top-left corner of the screen) and choose <strong>{S.mac.settingsApp}</strong>.</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> A System Settings window opens.
+          </p>
+        </li>
+
+        <li class="step">
+          <p class="step-do">Click <strong>{S.mac.privacyPane}</strong> in the sidebar, then scroll down to <strong>{S.mac.securitySection}</strong>.</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> The line {S.mac.blockedLine} with an <strong>{S.mac.openAnyway}</strong> button beside it.
+          </p>
+          <MacOpenAnywayFigure />
+        </li>
+
+        <li class="step">
+          <p class="step-do">Click <strong>{S.mac.openAnyway}</strong>.</p>
+          <p class="step-note">
+            This button appears for about an hour after step 4, and only for the app you tried to open most recently. No button? See <a href="#mac-no-open-anyway">There is no {S.mac.openAnyway} button</a>.
+          </p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> One more warning about Fleuron, and a request for your password.
+          </p>
+        </li>
+
+        <li class="step">
+          <p class="step-do">In the new warning, click <strong>{S.mac.openAnyway}</strong> (on some versions: <strong>Open</strong>).</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> The warning appears again. This time it offers {S.mac.openAnyway}.
+          </p>
+          <MacConfirmFigure />
+        </li>
+
+        <li class="step">
+          <p class="step-do">When asked, type the password you use to log in to this Mac (or use Touch ID if offered), then click <strong>OK</strong>.</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> Fleuron opens. From now on, open it from Applications like any other app.
+          </p>
+        </li>
+      </ol>
+
+      <p class="done-line">That's it. macOS remembers your choice. After some updates it may ask once more; repeat steps 4 to 10.</p>
+
+      <h3 id="mac-help">If something looks different</h3>
+      <h4 id="mac-no-open-anyway">There is no {S.mac.openAnyway} button</h4>
+      <p>
+        It only appears for about an hour after you try to open Fleuron, and only for the last app macOS blocked. Double-click Fleuron in Applications again, click <strong>{S.mac.done}</strong>, then go straight back to <strong>{S.mac.settingsApp} → {S.mac.privacyPane}</strong>.
+      </p>
+      <h4>I clicked {S.mac.moveToTrash}</h4>
+      <p>Start again at step 1 and download a fresh copy.</p>
+      <h4>The Security settings are missing or greyed out</h4>
+      <p>Your Mac is probably managed by your university or employer. See <a href="#stop">When to stop</a>.</p>
+      <h4>macOS asks for an administrator name and password you don't have</h4>
+      <p>Don't guess. See <a href="#stop">When to stop</a>.</p>
+      <div data-allow-damaged>
+        <h4>macOS says Fleuron is damaged, will damage your computer, or contains malware</h4>
+        <p>That is not the expected warning. Stop, delete the download, and <a href={docLinks.installHelp}>ask for help</a>.</p>
+      </div>
+
+      <details id="mac-terminal" class="alt-path">
+        <summary>Other way: install with Terminal (for IT departments and anyone who cannot use an admin account)</summary>
+        <p>
+          Optional. Most people should use the steps above. This way installs Fleuron without the warning and checks the download against the release's published checksum for you. It never asks for your password and changes no security settings. If you can't add apps to Applications, it installs into the Applications folder inside your home folder.
+        </p>
+        <ol>
+          <li>
+            <p>Open <strong>Terminal</strong>: in Finder go to <strong>Applications → Utilities</strong> and double-click <strong>Terminal</strong>.</p>
+          </li>
+          <li>
+            <p>Copy line 1, paste it into Terminal and press <strong>Return</strong>.</p>
+            <CommandBlock label="Line 1" command={macCommands[0]} />
+          </li>
+          <li>
+            <p>Copy line 2, paste it and press <strong>Return</strong>.</p>
+            <CommandBlock label="Line 2" command={macCommands[1]} />
+          </li>
+          <li>
+            <p>Wait for this last line:</p>
+            <pre tabindex="0"><code>{macDoneLine}</code></pre>
+          </li>
+          <li>
+            <p>Open Fleuron from <strong>Applications</strong>.</p>
+          </li>
+        </ol>
+        <p class="step-warn">If Terminal asks for a password, press Control-C and stop.</p>
+        <p>If it prints <strong>SECURITY STOP</strong>, stop. Don't try another website; <a href={docLinks.installHelp}>ask for help</a>.</p>
+        <p>If line 1 reports a 404 error, a new release is still being published. Wait a few minutes, or use the steps above.</p>
+        <p><a href={docLinks.macTerminal}>Full details, exit codes and optional checks</a></p>
+      </details>
+    </section>
+
+    <section id="windows" class="os-panel os-panel-windows" aria-labelledby="windows-title">
+      <h2 id="windows-title">Install on Windows</h2>
+      <p class="platform-note">{siteFacts.windows}.</p>
+
+      <ol class="steps">
+        <li class="step">
+          <p class="step-do">Click <strong>Download for Windows</strong>.</p>
+          <Button href={release.win.url} variant="primary">Download for Windows</Button>
+          <p class="step-see">
+            <span class="see">You'll see:</span> Your browser saves <code>{release.win.name}</code> ({release.win.formattedSize}) to <strong>Downloads</strong>. If Microsoft Edge says the file “isn't commonly downloaded”, see <a href="#windows-edge">the note below</a>.
+          </p>
+        </li>
+
+        <li class="step">
+          <p class="step-do">Open your <strong>Downloads</strong> folder and double-click <strong>{release.win.name}</strong>.</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> A blue window titled <strong>{S.windows.title}</strong>. This is expected.
+          </p>
+          <WinSmartScreenFigure fileName={release.win.name} />
+        </li>
+
+        <li class="step">
+          <p class="step-do">Click <strong>{S.windows.moreInfo}</strong> (the underlined words, not the {S.windows.dontRun} button).</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> The window now shows {S.windows.appLabel} {release.win.name} and {S.windows.publisherLabel} {S.windows.unknownPublisher}.
+          </p>
+          <WinSmartScreenFigure expanded fileName={release.win.name} />
+        </li>
+
+        <li class="step">
+          <p class="step-do">Check the App line says <strong>{release.win.name}</strong>, then click <strong>{S.windows.runAnyway}</strong>.</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> The Fleuron setup window.
+          </p>
+        </li>
+
+        <li class="step">
+          <p class="step-do">Follow the setup window to the end, keeping the suggested choices.</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> Fleuron installs for your account only. It never asks for an administrator password.
+          </p>
+          <p class="step-warn">
+            If a window asks “{S.windows.uacQuestion}” or asks for a password, click <strong>No</strong> and stop.
+          </p>
+        </li>
+
+        <li class="step">
+          <p class="step-do">Open <strong>Fleuron</strong> from the <strong>Start</strong> menu.</p>
+          <p class="step-see">
+            <span class="see">You'll see:</span> Fleuron opens.
+          </p>
+        </li>
+      </ol>
+
+      <p class="done-line">That's it: two clicks on the warning, no settings to change, no password.</p>
+
+      <h3 id="windows-help">If something looks different</h3>
+      <h4>There is no {S.windows.runAnyway} button</h4>
+      <p>
+        Click <strong>{S.windows.moreInfo}</strong> first. If there is still only <strong>{S.windows.dontRun}</strong>, your PC or your organization blocks unrecognized apps. See <a href="#stop">When to stop</a>.
+      </p>
+      <h4 id="windows-edge">Edge says the file “isn't commonly downloaded”</h4>
+      <p>
+        Edge says this about files it hasn't seen often. Point to the download, click <strong>…</strong> (More actions), choose <strong>Keep</strong>, then <strong>Show more</strong> and <strong>Keep anyway</strong>. Button names vary between Edge versions.
+      </p>
+      <h4>A message mentions Smart App Control</h4>
+      <p>Stop. Smart App Control has no exception for single apps. See <a href="#stop">When to stop</a>.</p>
+      <h4>Microsoft Defender reports a threat</h4>
+      <p>Stop. Don't restore or allow the file. Save the exact message and <a href={docLinks.installHelp}>ask for help</a>.</p>
+
+      <details id="windows-terminal" class="alt-path">
+        <summary>Other way: install with PowerShell (for IT departments and anyone who cannot use an admin account)</summary>
+        <p>
+          Optional. Most people should use the steps above. This way checks the download against the release's published checksum for you and installs for your account only. It never asks for administrator rights and changes no security settings.
+        </p>
+        <ol>
+          <li>
+            <p>Open <strong>Start</strong>, type <strong>PowerShell</strong> and click <strong>Windows PowerShell</strong>. Do not choose <strong>Run as administrator</strong>.</p>
+          </li>
+          <li>
+            <p>Copy line 1, paste it into PowerShell and press <strong>Enter</strong>.</p>
+            <CommandBlock label="Line 1" command={windowsCommands[0]} />
+          </li>
+          <li>
+            <p>Copy line 2, paste it and press <strong>Enter</strong>.</p>
+            <CommandBlock label="Line 2" command={windowsCommands[1]} />
+          </li>
+          <li>
+            <p>Wait for this last line:</p>
+            <pre tabindex="0"><code>{windowsDoneLine}</code></pre>
+          </li>
+          <li>
+            <p>Open Fleuron from the <strong>Start</strong> menu.</p>
+          </li>
+        </ol>
+        <p class="step-warn">If a User Account Control prompt or a password request appears, choose <strong>No</strong> and stop.</p>
+        <p>If it prints <strong>SECURITY STOP</strong> or <strong>POLICY STOP</strong>, stop and follow the message. Don't change security settings for Fleuron.</p>
+        <p>If line 1 reports a 404 error, a new release is still being published. Wait a few minutes, or use the steps above.</p>
+        <p><a href={docLinks.windowsTerminal}>Full details, exit codes and optional checks</a></p>
+      </details>
+    </section>
+
+    <section id="stop" aria-labelledby="stop-title" class="stop-panel">
+      <h2 id="stop-title">When to stop and ask for help</h2>
+      <p>Never change your computer's security settings to install Fleuron. These steps never ask you to.</p>
+      <ul>
+        <li>
+          <strong>A Mac or PC managed by your university or employer</strong>, where security settings are greyed out or missing: ask your IT department and share the <a href={docLinks.itDeployment}>IT deployment guide</a>. If they agree, the Terminal or PowerShell option above installs without changing any settings.
+        </li>
+        <li>
+          <strong>macOS asks for an administrator password you don't have</strong>: use the <a href="#mac-terminal">Terminal option</a>, which needs no password, or ask whoever manages the Mac.
+        </li>
+        <li>
+          <strong>Windows Smart App Control blocks Fleuron</strong>: stop. Smart App Control has no exception for single apps, so Fleuron can't run on this PC as it is set up. Ask your IT department or use another computer.
+        </li>
+        <li>
+          <strong>Windows is in S mode</strong>: Fleuron does not support S mode.
+        </li>
+        <li>
+          <strong>A User Account Control or administrator prompt appears on Windows</strong>: click <strong>No</strong>. Fleuron never needs it.
+        </li>
+        <li data-allow-damaged>
+          <strong>Anything mentions malware, a threat, or says the app is damaged</strong>, or an installer prints SECURITY STOP: stop, delete the download and <a href={docLinks.installHelp}>open an install-help issue</a>.
+        </li>
+      </ul>
+      <p><a href={docLinks.stop}>Full list in the technical guide</a></p>
+    </section>
+
+    <section id="why" aria-labelledby="why-title" class="why-panel">
+      <h2 id="why-title">Why your computer warns you</h2>
+      <p>
+        {siteFacts.signing} Apple and Microsoft confirm who published an app through paid developer programs. Fleuron, a free project, hasn't joined them yet.
+      </p>
+      <ul>
+        <li><strong>What the warning means:</strong> your computer can't confirm who made this file.</li>
+        <li><strong>What it doesn't mean:</strong> it is not a finding that Fleuron is harmful. It also means Apple and Microsoft haven't checked it for you.</li>
+        <li>
+          <strong>What you can check instead:</strong> download only from this site or <a href={docLinks.releases}>Fleuron's GitHub releases page</a>. Each release publishes SHA-256 checksums (<a href={release.checksumsUrl}>SHA256SUMS.txt for v{release.version}</a>); the Terminal and PowerShell options compare against them automatically. <a href={docLinks.advanced}>Check them yourself</a>.
+        </li>
+      </ul>
+      <p>
+        These checks help verify file integrity and build provenance. They do not establish software safety or replace an OS publisher identity.
+      </p>
+    </section>
 
     <Rule />
 
-    <div class="mirror-meta-bottom">
+    <footer class="guide-source">
       <p>
-        Mirrored from <code class="mono-code">docs/INSTALLING.md</code> with source file SHA{' '}
-        <a href={doc.sourceUrl} target="_blank" rel="noopener noreferrer">
-          {doc.shortSha}
-        </a>.
+        These steps follow Fleuron's technical install guide, <a href={doc.sourceUrl}>docs/INSTALLING.md</a> (checked when this page was built, file {doc.shortSha}).
       </p>
       <p>
-        Need assistance with installation?{' '}
-        <a href="https://github.com/wilsonhyeh/fleuron/issues/new?template=install-help.yml" target="_blank" rel="noopener noreferrer">
-          Open an install-help issue on GitHub →
-        </a>
+        Still stuck? <a href={docLinks.installHelp}>Open an install-help issue on GitHub</a>.
       </p>
-    </div>
+    </footer>
   </article>
 </Layout>
 
@@ -52,148 +355,289 @@ const release = await fetchLatestRelease();
     overflow-wrap: anywhere;
   }
 
-  .mirror-meta-top {
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    color: var(--muted);
-    margin-bottom: 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
+  :global(html[data-os='mac']) .os-panel-windows {
+    display: none;
   }
 
-  .meta-sep {
-    color: var(--muted);
+  :global(html[data-os='windows']) .os-panel-mac {
+    display: none;
   }
 
-  .source-link {
-    color: var(--ink);
-    text-decoration: underline;
-  }
-
-  /* Markdown content styling */
-  .install-content :global(h1) {
+  h1 {
     font-size: 2.5rem;
     font-weight: 600;
     line-height: 1.2;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.75rem;
     letter-spacing: -0.01em;
   }
 
-  .install-content :global(h2) {
+  .lead {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .before {
+    border: 2px solid var(--rule);
+    background: var(--paper);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+
+  .before p {
+    margin-bottom: 0.5rem;
+  }
+
+  .before ul {
+    padding-left: 1.35rem;
+    margin: 0;
+  }
+
+  .before li {
+    margin-bottom: 0.35rem;
+    line-height: 1.5;
+  }
+
+  .before li:last-child {
+    margin-bottom: 0;
+  }
+
+  .os-panel {
+    margin: 2rem 0;
+  }
+
+  .os-panel h2,
+  .why-panel h2 {
     font-size: 1.625rem;
     font-weight: 600;
     line-height: 1.3;
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
     border-bottom: 2px solid var(--rule);
     padding-bottom: 0.35rem;
   }
 
-  .install-content :global(h3) {
-    font-size: 1.25rem;
+  .platform-note {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .steps {
+    padding-left: 1.75rem;
+    margin: 1.25rem 0;
+  }
+
+  .steps > li::marker {
+    font-family: var(--font-mono);
     font-weight: 600;
-    line-height: 1.4;
-    margin-top: 1.75rem;
-    margin-bottom: 0.75rem;
   }
 
-  .install-content :global(p) {
+  .step {
+    margin-bottom: 1.75rem;
+  }
+
+  .step-do {
     font-size: 1.125rem;
-    line-height: 1.6;
-    margin-bottom: 1.25rem;
-  }
-
-  .install-content :global(blockquote) {
-    border: 3px solid var(--rule);
-    box-shadow: 4px 4px 0 var(--rule);
-    background: var(--paper);
-    padding: 1.25rem 1.5rem;
-    margin: 1.75rem 0;
-  }
-
-  .install-content :global(blockquote p) {
-    margin-bottom: 0.75rem;
-  }
-
-  .install-content :global(blockquote p:last-child) {
-    margin-bottom: 0;
-  }
-
-  .install-content :global(ul),
-  .install-content :global(ol) {
-    margin: 1rem 0 1.5rem 1.5rem;
-    font-size: 1.125rem;
-    line-height: 1.6;
-  }
-
-  .install-content :global(li) {
+    line-height: 1.55;
     margin-bottom: 0.5rem;
   }
 
-  .install-content :global(.table-scroll) {
+  .steps :global(.btn) {
+    display: inline-flex;
+    margin: 0.5rem 0;
     max-width: 100%;
-    overflow-x: auto;
-    margin: 1.75rem 0;
-    padding: 0 5px 5px 0;
   }
 
-  .install-content :global(table) {
-    width: 100%;
-    min-width: 540px;
-    border-collapse: collapse;
-    border: 3px solid var(--rule);
-    box-shadow: 4px 4px 0 var(--rule);
-    background: var(--paper);
-    margin: 0;
+  .step-see {
+    font-size: 1.025rem;
+    line-height: 1.55;
+    margin: 0.5rem 0;
   }
 
-  .install-content :global(th),
-  .install-content :global(td) {
-    border: 1px solid var(--rule);
-    padding: 0.75rem 1rem;
-    text-align: left;
+  .see {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    margin-right: 0.25rem;
+  }
+
+  .step-warn {
+    border-left: 6px solid var(--ink);
+    background: #FFFFFF;
+    padding: 0.6rem 0.9rem;
+    font-weight: 600;
     font-size: 1rem;
     line-height: 1.5;
+    margin: 0.65rem 0;
   }
 
-  .install-content :global(th) {
-    background: var(--paper);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-bottom: 2px solid var(--rule);
+  .step-note {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.55;
+    margin: 0.5rem 0;
   }
 
-  .install-content :global(pre) {
-    border: 2px solid var(--rule);
-    box-shadow: 3px 3px 0 var(--rule);
-    background: var(--paper);
-    padding: 1rem 1.25rem;
-    overflow-x: auto;
-    margin: 1.25rem 0;
-    font-family: var(--font-mono);
-    font-size: 0.9375rem;
-    line-height: 1.5;
+  .step-note a {
+    color: var(--ink);
   }
 
-  .install-content :global(code) {
+  code {
+    overflow-wrap: anywhere;
     font-family: var(--font-mono);
     font-size: 0.9em;
-    background: var(--paper);
-    padding: 0.15em 0.35em;
+    background: #FFFFFF;
+    padding: 0.1em 0.35em;
     border: 1px solid var(--rule);
   }
 
-  .install-content :global(pre code) {
+  pre {
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    border: 2px solid var(--rule);
+    background: #FFFFFF;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    max-width: 100%;
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  pre code {
     background: transparent;
     padding: 0;
     border: none;
+    font-size: inherit;
   }
 
-  .mirror-meta-bottom {
+  .done-line {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.55;
+    margin: 1.5rem 0;
+  }
+
+  .os-panel h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 2rem 0 0.75rem;
+  }
+
+  .os-panel h4 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 1.15rem 0 0.3rem;
+  }
+
+  .os-panel > p,
+  .os-panel > div > p {
+    line-height: 1.55;
+    margin-bottom: 0.75rem;
+  }
+
+  .alt-path {
+    border: 2px solid var(--rule);
+    background: var(--paper);
+    padding: 1rem 1.25rem;
+    margin: 1.75rem 0;
+  }
+
+  .alt-path summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  .alt-path[open] summary {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .alt-path p {
+    line-height: 1.55;
+    margin-bottom: 0.75rem;
+  }
+
+  .alt-path p:last-child {
+    margin-bottom: 0;
+  }
+
+  .alt-path ol {
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .alt-path li {
+    margin-bottom: 1rem;
+  }
+
+  .alt-path li > p {
+    margin-bottom: 0.4rem;
+  }
+
+  .stop-panel {
+    border: 3px solid var(--rule);
+    box-shadow: 4px 4px 0 var(--rule);
+    background: #FFFFFF;
+    padding: 1.25rem 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .stop-panel h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+
+  .stop-panel p {
+    line-height: 1.55;
+    margin-bottom: 0.75rem;
+  }
+
+  .stop-panel p:last-child {
+    margin-bottom: 0;
+  }
+
+  .stop-panel ul {
+    padding-left: 1.35rem;
+    margin: 0.75rem 0 1rem;
+  }
+
+  .stop-panel li {
+    line-height: 1.55;
+    margin-bottom: 0.55rem;
+  }
+
+  .why-panel {
+    margin: 2.5rem 0;
+  }
+
+  .why-panel p {
+    line-height: 1.55;
+    margin: 0.75rem 0;
+  }
+
+  .why-panel ul {
+    padding-left: 1.35rem;
+    margin: 0.75rem 0 1rem;
+  }
+
+  .why-panel li {
+    line-height: 1.55;
+    margin-bottom: 0.55rem;
+  }
+
+  .guide-source {
     font-family: var(--font-mono);
     font-size: 0.875rem;
     color: var(--muted);
@@ -202,7 +646,7 @@ const release = await fetchLatestRelease();
     gap: 0.5rem;
   }
 
-  .mono-code {
-    font-family: var(--font-mono);
+  .guide-source a {
+    color: var(--ink);
   }
 </style>

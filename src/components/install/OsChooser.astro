@@ -1,0 +1,140 @@
+---
+---
+
+<div class="os-chooser">
+  <p class="chooser-label" id="chooser-label">Which computer are you installing on?</p>
+  <div class="chooser-buttons" role="group" aria-labelledby="chooser-label">
+    <button type="button" class="chooser-btn" data-choose="mac" aria-pressed="false">Mac</button>
+    <button type="button" class="chooser-btn" data-choose="windows" aria-pressed="false">Windows PC</button>
+  </div>
+  <nav class="chooser-links" aria-label="Jump to your computer"><a href="#mac">Mac</a><a href="#windows">Windows PC</a></nav>
+  <p class="chooser-status" aria-live="polite"></p>
+</div>
+
+<script is:inline>
+  (function () {
+    function run() {
+      function sync() {
+        var os = document.documentElement.getAttribute('data-os');
+        [].forEach.call(document.querySelectorAll('[data-choose]'), function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-choose') === os));
+        });
+        var s = document.querySelector('.chooser-status');
+        if (s) {
+          s.textContent =
+            os === 'mac'
+              ? 'Showing the Mac steps.'
+              : os === 'windows'
+              ? 'Showing the Windows steps.'
+              : '';
+        }
+      }
+
+      [].forEach.call(document.querySelectorAll('[data-choose]'), function (b) {
+        b.addEventListener('click', function () {
+          var os = b.getAttribute('data-choose');
+          if (!os) return;
+          document.documentElement.setAttribute('data-os', os);
+          try {
+            localStorage.setItem('fleuron-os', os);
+          } catch (e) {}
+          sync();
+        });
+      });
+
+      function openTarget() {
+        var m = /^#(mac|windows)/.exec(location.hash);
+        if (m) {
+          document.documentElement.setAttribute('data-os', m[1]);
+        }
+        var id = location.hash.slice(1);
+        var t = id && document.getElementById(id);
+        if (t && t.tagName === 'DETAILS') {
+          t.open = true;
+        }
+        sync();
+      }
+
+      window.addEventListener('hashchange', openTarget);
+      openTarget();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', run);
+    } else {
+      run();
+    }
+  })();
+</script>
+
+<style>
+  .os-chooser {
+    margin: 1.5rem 0 2rem;
+  }
+
+  .chooser-label {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .chooser-buttons {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  :global(html[data-js]) .chooser-buttons {
+    display: flex;
+  }
+
+  :global(html[data-js]) .chooser-links {
+    display: none;
+  }
+
+  .chooser-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .chooser-btn,
+  .chooser-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border: 2px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0.75rem 1.25rem;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  .chooser-btn[aria-pressed='true'] {
+    background: var(--gold-fill);
+    color: var(--gold-ink);
+    box-shadow: 4px 4px 0 var(--rule);
+  }
+
+  .chooser-btn:focus-visible,
+  .chooser-links a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .chooser-status {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+  }
+</style>

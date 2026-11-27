@@ -1,0 +1,101 @@
+---
+interface Props {
+  label: string;
+  command: string;
+}
+
+const { label, command } = Astro.props;
+---
+
+<div class="command">
+  <p class="command-label">{label}</p>
+  <pre tabindex="0"><code>{command}</code></pre>
+  <button type="button" class="copy-btn" data-copy hidden aria-label={`Copy ${label}`}>Copy</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.hidden = false;
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const pre = btn.previousElementSibling;
+      const code = pre?.querySelector('code');
+      const text = code?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+        if (timer !== undefined) window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 2000);
+      } catch {
+        btn.textContent = 'Select the text and copy it';
+      }
+    });
+  });
+</script>
+
+<style>
+  .command {
+    margin: 0.75rem 0 1rem;
+    min-width: 0;
+  }
+
+  .command-label {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+
+  pre {
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    border: 2px solid var(--rule);
+    background: #FFFFFF;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  pre code {
+    font-family: inherit;
+    background: transparent;
+    padding: 0;
+    border: none;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.2;
+    cursor: pointer;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--rule);
+  }
+
+  .copy-btn[hidden] {
+    display: none;
+  }
+
+  .copy-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--rule);
+  }
+</style>

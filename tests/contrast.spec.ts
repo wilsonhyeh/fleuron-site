@@ -10,6 +10,8 @@ test.describe('WCAG AA Contrast Audit', () => {
     test(`${path} clears WCAG AA contrast with a dark OS preference`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: 'dark' });
       await page.goto(path);
+      // Audit every install panel, not only the one the visitor's OS selects.
+      await page.evaluate(() => document.documentElement.removeAttribute('data-os'));
       await page.locator('details').evaluateAll(nodes => nodes.forEach(node => { (node as HTMLDetailsElement).open = true; }));
       await page.waitForTimeout(200);
 
