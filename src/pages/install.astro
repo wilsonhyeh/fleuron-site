@@ -51,6 +51,7 @@ const release = await fetchLatestRelease();
     <section id="mac" class="os-panel os-panel-mac" aria-labelledby="mac-title">
       <h2 id="mac-title">Install on a Mac</h2>
       <p class="platform-note">{siteFacts.mac}.</p>
+      <p class="verified-note">These steps were checked end to end on macOS 27.0.1. Earlier versions may word or lay out the system dialogs differently.</p>
 
       <ol class="steps">
         <li class="step">
@@ -414,6 +415,14 @@ const release = await fetchLatestRelease();
     margin-bottom: 0.5rem;
     border-bottom: 2px solid var(--rule);
     padding-bottom: 0.35rem;
+  }
+
+  .verified-note {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
   }
 
   .platform-note {

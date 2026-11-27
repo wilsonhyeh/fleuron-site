@@ -190,7 +190,7 @@ test('download page sends every reader to the matching illustrated steps', async
   }
 });
 
-test('shows the verified Sequoia alert with the destructive button prominent', async ({ page }) => {
+test('shows the verified macOS 27 alert with the destructive button prominent', async ({ page }) => {
   await page.goto('/install/');
   // The default test user agent is Windows, which hides the Mac panel; show it
   // so the figure can be measured.
@@ -210,6 +210,8 @@ test('shows the verified Sequoia alert with the destructive button prominent', a
   expect(blue && grey && blue.y < grey.y, 'Move to Trash is stacked above Done').toBe(true);
   await expect(alert).toContainText('This deletes the app');
   await expect(alert.locator('figcaption')).toContainText('Verified on the maintainer');
+  await expect(alert.locator('figcaption')).toContainText('macOS 27.0.1');
+  await expect(page.locator('.verified-note')).toContainText('checked end to end on macOS 27.0.1');
 
   // The surrounding copy names both the label and the appearance.
   await expect(page.locator('.step-warn').first()).toContainText('Do not click the blue Move to Trash button');
