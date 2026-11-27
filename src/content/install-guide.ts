@@ -59,7 +59,7 @@ export const docAnchors = [
   'Open Anyway',
   'System Settings → Privacy & Security',
   'cannot verify the developer',
-  'Open Anyway stays available after the first run unless macOS re-prompts after an update.',
+  'The **Open Anyway** button appears only after a blocked launch, only for the last app macOS blocked, and only for about an hour. If it is gone, open Fleuron from Applications again, click the grey **Done** — never the blue **Move to Trash**, which deletes the app — and go straight back to **System Settings → Privacy & Security**.',
   'If Terminal asks for a password, press Control-C and stop.',
   'If a User Account Control prompt or a password request appears, choose No and stop.',
   'do not choose Run as administrator',
